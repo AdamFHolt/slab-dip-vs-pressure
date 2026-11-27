@@ -281,7 +281,7 @@ for k in keys:
                 alpha=0.4 if k in OVERTURNED else 0.8, zorder=2)
     axM.scatter(Me, Mm, s=SIZE[H], **kw)
 axM.set_xscale('log'); axM.set_yscale('log')
-for ax, (lo, hi), xl, yl in ((axQ, QL, r'$Q_s$   [GN/m]', r'$dM/ds$,  $C$   [GN/m]'),
+for ax, (lo, hi), xl, yl in ((axQ, QL, r'$-Q_s$   [GN/m]', r'$dM/ds$,  $C$   [GN/m]'),
                               (axM, ML, r'$|\eta H^3 \dot\kappa / 3|$   [N]', r'$|M|$   [N]')):
     ax.plot([lo, hi], [lo, hi], color='gray', linestyle='--', linewidth=1, zorder=1)
     if ax is axQ:

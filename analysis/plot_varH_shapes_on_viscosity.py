@@ -142,29 +142,35 @@ if __name__ == '__main__':
                  else 'plots/evolution/simple/varH_grid_pressure')
     panel_dir = 'plots/evolution/simple/zoomed/' + ('varH_overlay' if FIELD == 'viscosity' else 'grid_pressure')
     os.makedirs(panel_dir, exist_ok=True)
-    TICK_FS, LABEL_FS = 7, 8          # a touch larger in the composite
+    TICK_FS, LABEL_FS = 7, 10         # a touch larger in the composite
     fig, axs = plt.subplots(3, 5, figsize=(11, 5.4))
     BC_LABEL = {'free': 'free plates', 'FixedSP': 'fixed SP', 'FixedOP': 'fixed OP'}
     for key, X, Z, lv, out, xlim, t, tip, myr in res:
         bc, eta = key; i, j = BCS.index(bc), ETAS.index(eta); ax = axs[i, j]
         draw(ax, X, Z, lv, out, xlim)
-        ax.annotate('%.1f Myr' % myr, xy=(0.03, 0.04), xycoords='axes fraction', ha='left', va='bottom', fontsize=8)
+        ax.annotate('%.1f Myr' % myr, xy=(0.03, 0.04), xycoords='axes fraction', ha='left', va='bottom', fontsize=10)
         box = dict(boxstyle='square,pad=0.35', facecolor='white', edgecolor='black', linewidth=0.8)
         if i == 0:
             ax.annotate("$\\eta'$ = %d" % eta, xy=(0.5, 1.06), xycoords='axes fraction', ha='center', va='bottom',
                         fontsize=11, bbox=box)
         if j == 0:
-            ax.annotate(BC_LABEL[bc], xy=(-0.42, 0.5), xycoords='axes fraction', ha='center', va='center',
+            # z label only once, horizontal, left of the bottom panel's "1000" tick label,
+            # so the row boxes can sit close to the axes
+            ax.set_ylabel('')
+            if i == 2:
+                ax.annotate('z [km]', xy=(0, 0), xycoords='axes fraction', xytext=(-22, 0), textcoords='offset points',
+                            ha='right', va='center', fontsize=LABEL_FS)
+            ax.annotate(BC_LABEL[bc], xy=(-0.21, 0.5), xycoords='axes fraction', ha='center', va='center',
                         rotation=90, fontsize=11, bbox=box)
         if i < 2:
             ax.set_xlabel(''); ax.tick_params(labelbottom=False)
         if j > 0:
             ax.set_ylabel(''); ax.tick_params(labelleft=False)
-        if bc == 'free' and eta == 250 and FIELD == 'viscosity':
+        if bc == 'FixedSP' and eta == 250 and FIELD == 'viscosity':
             from matplotlib.lines import Line2D
             leg = ax.legend(handles=[Line2D([], [], label='70 km', **STYLE[70]), Line2D([], [], label='130 km', **STYLE[130])],
-                            title='Variable H', loc='lower left', bbox_to_anchor=(0.03, 0.36), fontsize=7, title_fontsize=7.5, frameon=True, facecolor='none',
-                            edgecolor='black', fancybox=False, handlelength=1.4, borderpad=0.3, labelspacing=0.2, handletextpad=0.5, borderaxespad=0.25)
+                            title='Variable H', loc='upper right', bbox_to_anchor=(0.98, 0.945), fontsize=9, title_fontsize=9.5, frameon=True, facecolor='none',
+                            edgecolor='black', fancybox=False, handlelength=0.9, borderpad=0.4, labelspacing=0.2, handletextpad=0.5, borderaxespad=0.25)
             leg.get_frame().set_linewidth(0.6); leg.get_frame().set_edgecolor('black')
         line = '%-8s %5d: H100 out %d tip %.0f' % (bc, eta, t, tip)
         for H in (70, 130):
@@ -173,7 +179,7 @@ if __name__ == '__main__':
         TICK_FS, LABEL_FS = 6, 7
         f1, a1 = plt.subplots(figsize=(3.4, 3.4))
         draw(a1, X, Z, lv, out, xlim)
-        TICK_FS, LABEL_FS = 7, 8
+        TICK_FS, LABEL_FS = 7, 10
         base = '%s/%s.%d.%s' % (panel_dir, H100[key][0], H100[key][1], 'varH' if FIELD == 'viscosity' else 'pressure')
         f1.savefig(base + '.png', bbox_inches='tight', dpi=500); f1.savefig(base + '.pdf', bbox_inches='tight', dpi=400); plt.close(f1)
     fig.tight_layout(w_pad=0.3, h_pad=0.0); fig.subplots_adjust(right=0.93)
@@ -181,11 +187,11 @@ if __name__ == '__main__':
     if FIELD == 'viscosity':
         sm = plt.cm.ScalarMappable(norm=matplotlib.colors.Normalize(21.5, 24), cmap=cmc.lajolla_r)
         cb = fig.colorbar(sm, cax=fig.add_axes([0.945, 0.38, 0.011, 0.26]), ticks=[22, 23, 24], extend='max')
-        cb.set_label(r'log$_{10}$ $\eta$ [Pa s]', fontsize=8)
+        cb.set_label(r'log$_{10}$ $\eta$ [Pa s]', fontsize=10)
     else:
         sm = plt.cm.ScalarMappable(norm=matplotlib.colors.Normalize(-20, 20), cmap='RdBu_r')
         cb = fig.colorbar(sm, cax=fig.add_axes([0.945, 0.38, 0.011, 0.26]), ticks=[-20, 0, 20], extend='both')
         cb.set_label('dynamic pressure [MPa]', fontsize=8)
-    cb.ax.tick_params(labelsize=7, length=2, pad=2)
+    cb.ax.tick_params(labelsize=9, length=2, pad=2)
     fig.savefig(composite + '.png', dpi=200, bbox_inches='tight'); fig.savefig(composite + '.pdf', bbox_inches='tight', dpi=400)
     print('wrote %s.png/.pdf and per-panel files in %s/' % (composite, panel_dir))

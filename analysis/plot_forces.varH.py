@@ -271,7 +271,7 @@ print('  all H  N=%3d  r=%.3f (MPa)  r=%.3f (over B)  slope=%.2f'
 # printed, not drawn (they belong in the caption).  Text is larger than the
 # three-row figures so the single row reads at the same size in print.
 if closure_fig or closureK_fig:
-    mpl.rcParams.update({'axes.labelsize': 9, 'xtick.labelsize': 7.5, 'ytick.labelsize': 7.5})
+    mpl.rcParams.update({'axes.labelsize': 10, 'xtick.labelsize': 7.5, 'ytick.labelsize': 7.5})
     from matplotlib.lines import Line2D
     bc_marker = {'FixedSP': 'v', 'free': 'o', 'FixedOP': '^', 'drho71': 'D'}
     if closure_fig:
@@ -294,10 +294,10 @@ if closure_fig or closureK_fig:
             n_off[(bc, e, Hk) in OVERTURNED] += np.sum((x < x0) | (x > x1) | (y < y0) | (y > y1))
             m = bc_marker[bc]
             if (bc, e, Hk) in OVERTURNED:
-                ax.scatter(x, y, s=10, facecolors='none', edgecolor=colors[e], linewidth=0.4,
+                ax.scatter(x, y, s=12, facecolors='none', edgecolor=colors[e], linewidth=0.4,
                            marker=m, alpha=0.7, zorder=3)
             else:
-                ax.scatter(x, y, s=10, color=colors[e], edgecolor='black' if bc != 'drho71' else 'white',
+                ax.scatter(x, y, s=12, color=colors[e], edgecolor='black' if bc != 'drho71' else 'white',
                            linewidth=0.25, marker=m, zorder=3)
         res = np.concatenate([data[k]['full'] for k in keys if k not in OVERTURNED])
         if closure_fig:
@@ -321,19 +321,19 @@ if closure_fig or closureK_fig:
     # overturned symbol on the right (a blank pads the left column to four rows)
     blank = Line2D([], [], linestyle='', label=' ')
     eta_h = [Line2D([], [], marker='o', color=colors[e], markeredgecolor='black', markeredgewidth=0.25,
-                    linestyle='', markersize=4, label="\u03b7' = %d" % e) for e in ETAS]
+                    linestyle='', markersize=4.6, label="\u03b7' = %d" % e) for e in ETAS]
     # plain-text eta (Myriad has the glyph, not the prime) so both columns share one row height
     bc_h = [Line2D([], [], marker=bc_marker[b], color='gray', markeredgecolor='black', markeredgewidth=0.25,
-                   linestyle='', markersize=4, label=bc_label[b]) for b in ['FixedSP', 'free', 'FixedOP']] + \
+                   linestyle='', markersize=4.6, label=bc_label[b]) for b in ['FixedSP', 'free', 'FixedOP']] + \
            [Line2D([], [], marker='o', markerfacecolor='none', markeredgecolor='gray',
-                   linestyle='', markersize=4, label='overturned')]
+                   linestyle='', markersize=4.6, label='overturned')]
     if ('drho71', 500, 70) in data:
         eta_h.append(Line2D([], [], marker='D', color=colors[500], linestyle='', markersize=4,
                             label=r'$\Delta\rho$ = 71'))
     eta_h += [blank] * (len(bc_h) - len(eta_h))
     # Fig. 3: the empty upper left; the residual panels: the empty lower half
     leg = axs[0].legend(handles=eta_h + bc_h, ncol=2, loc='upper left' if closure_fig else 'lower left',
-                        fontsize=6.5, frameon=True, fancybox=False, edgecolor='black', facecolor='white',
+                        fontsize=7.5, frameon=True, fancybox=False, edgecolor='black', facecolor='white',
                         framealpha=1, borderpad=0.5, labelspacing=0.35, handletextpad=0.1,
                         handlelength=1.2, columnspacing=0.8, borderaxespad=0.6)
     leg.get_frame().set_linewidth(0.5)

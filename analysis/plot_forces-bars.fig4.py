@@ -165,7 +165,7 @@ def legends(ax, ncol):
     # one boxed legend in one row across the top (forces only), clear of the bars;
     # the marker shapes (plate configuration) are explained in the caption
     terms = [Patch(facecolor=c_DP, label=r'$\Delta P$'),
-             Patch(facecolor=c_dqds, label=r'$dQ/ds$'),
+             Patch(facecolor=c_dqds, label=r'$-dQ_s/ds$'),
              Patch(facecolor=c_KQn, label=r'$K Q_n$')]
     marks = [Line2D([], [], marker='o', color='black', linestyle='', markersize=5.5, label=r'$\Delta P + \sigma_{slab}$'),
              Line2D([], [], marker='o', color='grey', linestyle='', markersize=5.5, label=r'$B_{slab}$')]
